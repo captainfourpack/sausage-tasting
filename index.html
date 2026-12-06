@@ -54,11 +54,15 @@
   .brands { display: grid; gap: 10px; }
   .brands input { position: absolute; opacity: 0; pointer-events: none; }
   .brands label {
-    display: block; border: 2px solid var(--line); border-radius: 12px; padding: 10px;
-    background: #fbf8f2; cursor: pointer; text-align: center;
+    display: block; position: relative; border: 2px solid var(--line); border-radius: 12px; padding: 10px;
+    background: #fff; cursor: pointer; text-align: center;
   }
   .brands img { max-width: 100%; max-height: 120px; display: block; margin: 0 auto; }
-  .brands input:checked + label { border-color: var(--accent); background: var(--soft); }
+  .brands input:checked + label { border: 3px solid var(--accent); padding: 9px; }
+  .brands input:checked + label::after {
+    content: "✓"; position: absolute; top: 8px; right: 10px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; line-height: 28px; text-align: center;
+  }
   .brands input:focus-visible + label { outline: 3px solid #9cc3b6; outline-offset: 2px; }
   .field { margin-top: 12px; }
   .field label { display: block; font-size: .95rem; margin-bottom: 4px; }
@@ -92,16 +96,17 @@ const CONFIG = {
   flavours: ["Moo Daeng", "Pork & Apple", "Garlic & Black Pepper", "Classic Pork"],
 
   // What would you pay, in baht, for each way of serving.
-  servings: ["On its own", "In a bread roll", "With mash, onions and gravy"],
+  servings: ["On its own", "In a bread roll with onions", "With mash, onions and gravy"],
 
   // Candidate brands. Shown in random order to each person.
   brands: [
-    { id: "Slocombes",    img: "img/slocombes.jpg" },
-    { id: "Bangkok Link", img: "img/bangkok-link.jpg" },
-    { id: "Kham & Co",    img: "img/kham-and-co.jpg" }
+    { id: "Slocombes",    img: "img/slocombes.png" },
+    { id: "Bangkok Link", img: "img/bangkok-link.png" },
+    { id: "Kham & Co",    img: "img/kham-and-co.png" }
   ],
 
-  thanks: "Thank you! Your answers are in."
+  thanks: "Thank you! Your answers are in.",
+  thanksNote: "You can close this window now."
 };
 /* ===== END OF SETTINGS ===== */
 
@@ -229,7 +234,7 @@ async function onSubmit(ev) {
   saveQueue([...queue(), entry]);
   const left = await flush();
   if (left === 0) {
-    document.getElementById("app").innerHTML = `<div class="thanks"><h2>${esc(CONFIG.thanks)}</h2></div>`;
+    document.getElementById("app").innerHTML = `<div class="thanks"><h2>${esc(CONFIG.thanks)}</h2><p>${esc(CONFIG.thanksNote)}</p></div>`;
   } else {
     btn.disabled = false; btn.textContent = "Try again";
     msg.textContent = "No connection right now. Your answers are saved on this phone and will send when you're back online.";
