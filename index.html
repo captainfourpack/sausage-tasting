@@ -224,6 +224,7 @@ async function onSubmit(ev) {
   delete data.website;
   const entry = { submission_id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random(),
                   submitted_at: new Date().toISOString(), event: CONFIG.event, ...data };
+  entry._order = Object.keys(entry).join(",");
   btn.disabled = true; btn.textContent = "Sending…";
   saveQueue([...queue(), entry]);
   const left = await flush();

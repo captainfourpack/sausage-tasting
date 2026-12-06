@@ -15,7 +15,9 @@ function doPost(e) {
     let headers = sh.getLastColumn() > 0
       ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0]
       : [];
-    const newKeys = Object.keys(p).filter(k => !headers.includes(k));
+    // The form sends _order so columns follow the form, not Google's random order.
+    const keys = (p._order ? p._order.split(",") : Object.keys(p)).filter(k => k && k !== "_order");
+    const newKeys = keys.filter(k => !headers.includes(k));
     if (newKeys.length) {
       headers = headers.concat(newKeys);
       sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight("bold");
