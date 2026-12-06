@@ -216,7 +216,10 @@ async function flush() {
 async function onSubmit(ev) {
   ev.preventDefault();
   const form = ev.target, btn = document.getElementById("send"), msg = document.getElementById("msg");
-  const data = Object.fromEntries(new FormData(form).entries());
+  // Start with every question blank, so unanswered ones still get a column in the Sheet.
+  const data = {};
+  for (const el of form.elements) if (el.name) data[el.name] = "";
+  Object.assign(data, Object.fromEntries(new FormData(form).entries()));
   if (data.website) return;            // bot trap
   delete data.website;
   const entry = { submission_id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random(),
